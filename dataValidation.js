@@ -2,7 +2,8 @@
 var $ = function(id) {
     return document.getElementById(id);
 };
-var joinList = function() {
+var joinList = function(event) {
+    event.preventDefault();
     var email = $("email").value;
     var email2 = $("email2").value;
     var firstName = $("first_name").value;
@@ -36,12 +37,13 @@ var joinList = function() {
     }
 
     if (isValid) {
-        $("email_form").submit();
+        // This static exercise has no signup service. Keep entered details out of the URL.
+        window.location.assign($("email_form").action);
     }
     
 };
 
 window.onload = function() {
-    $("sign_up").onclick = joinList;
+    $("email_form").onsubmit = joinList;
     $("email").focus();
 };
